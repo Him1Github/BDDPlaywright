@@ -1,3 +1,4 @@
+
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
 import { appConfig } from './config/config';
@@ -5,8 +6,8 @@ import { appConfig } from './config/config';
 const testDir = defineBddConfig({
   features: 'features/*.feature',
   steps: [
-    'src/steps/*.ts',
-    'src/fixtures/bdd-fixtures.ts',
+    'step-definitions/*.ts',
+    'fixtures/bdd-fixtures.ts',
   ],
 });
 
@@ -14,10 +15,12 @@ export default defineConfig({
   testDir,
   fullyParallel: true,
   workers: process.env.CI ? 2 : undefined,
+
   reporter: [
     ['list'],
     ['allure-playwright', { outputFolder: 'allure-results' }]
   ],
+
   use: {
     baseURL: appConfig.baseUrl,
     headless: true,
@@ -25,7 +28,14 @@ export default defineConfig({
     video: 'retain-on-failure',
     trace: 'on-first-retry',
   },
+
   projects: [
-    { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } }
+    {
+      name: 'chrome',
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: 'chrome',
+      }
+    }
   ],
 });

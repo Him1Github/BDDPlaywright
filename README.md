@@ -149,3 +149,7 @@ Cucumber Report
 ```bash
 npm run typecheck
 ```
+
+## GitHub Actions
+
+The workflows in `.github/workflows/` run Cucumber directly with `npm run test:bdd`; they do not invoke `bddgen` or the Playwright Test runner. Add a repository Actions secret named `QA_ENV_FILE` containing the `config/.env.qa` key/value lines. The workflows install Chromium and upload the generated `reports/` and `screenshots/` as artifacts.

@@ -29,22 +29,20 @@ jobs:
           printf '%s\n' "$QA_ENV_FILE" > config/.env.qa
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
 
-      - name: Generate BDD tests
-        run: npx bddgen
+      - name: Run Cucumber BDD tests
+        run: npm run test:bdd
+        env:
+          TEST_ENV: qa
 
-      - name: Execute Playwright tests
-        run: ENV=qa npx playwright test
-
-      - name: Upload Allure results
+      - name: Upload Cucumber results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: allure-results
+          name: cucumber-test-results
           path: |
-            allure-results/
-            playwright-report/
-            test-results/
+            reports/
+            screenshots/
           if-no-files-found: ignore
           retention-days: 7
