@@ -1,0 +1,39 @@
+node_modules/
+dist/
+reports/*.json
+reports/*.html
+screenshots/*.png
+
+
+# Node
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+# Uncomment the line below if your env/ folder contains secrets/credentials
+# env/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Playwright BDD
+.features-gen/
+
+# Allure
+allure-results/
+allure-report/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
