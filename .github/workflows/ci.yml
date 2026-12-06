@@ -27,6 +27,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Create QA environment file using GitHub Secret
+      - name: Create QA Environment File
+        env:
+          QA_ENV_FILE: ${{ secrets.QA_ENV_FILE }}
+        run: |
+          printf '%s\n' "$QA_ENV_FILE" > config/.env.qa
+
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
@@ -34,7 +41,7 @@ jobs:
         run: npx bddgen
 
       - name: Run BDD tests
-        run: ENV=dev npx playwright test
+        run: ENV=qa npx playwright test
 
       - name: Upload test results
         if: always()
@@ -46,5 +53,6 @@ jobs:
             allure-report/
             test-results/
             reports/
+            playwright-report/
           if-no-files-found: ignore
           retention-days: 14
