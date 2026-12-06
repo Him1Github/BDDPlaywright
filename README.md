@@ -16,9 +16,10 @@ reports/               Generated Cucumber JSON and HTML reports
 screenshots/            Image files captured when scenarios fail
 ```
 
-- `features/login.feature` describes successful and unsuccessful login behavior using Gherkin.
+- `features/login.feature` and `features/add-to-cart.feature` describe login, cart, and checkout behavior using Gherkin.
 - `step-definitions/login.steps.ts` binds each `Given`, `When`, and `Then` to TypeScript code.
-- `pages/LoginPage.ts` is the Page Object Model: selectors and interactions are kept out of the steps.
+- `step-definitions/cart.steps.ts` and `step-definitions/add-to-cart.steps.ts` define the Cucumber cart and checkout steps.
+- `pages/` contains the Page Object Model classes; selectors and browser interactions stay out of step definitions.
 - `hooks/hooks.ts` launches a Playwright browser before each scenario, captures and attaches failure screenshots, and closes resources.
 - `utils/world.ts` defines the scenario-scoped Cucumber World shared by steps and hooks.
 - `config/config.ts` loads and validates the selected dotenv file and browser settings.

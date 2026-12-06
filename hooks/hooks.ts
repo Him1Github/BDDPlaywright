@@ -3,6 +3,9 @@ import { After, Before, setDefaultTimeout, Status } from '@cucumber/cucumber';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { browserType, appConfig } from '../config/config';
+import { CartPage } from '../pages/CartPage';
+import { CheckoutPage } from '../pages/CheckoutPage';
+import { InventoryPage } from '../pages/InventoryPage';
 import { LoginPage } from '../pages/LoginPage';
 import { BddWorld } from '../utils/world';
 
@@ -16,6 +19,9 @@ Before(async function (this: BddWorld) {
   // A Page is the browser tab that the page object uses to interact with the app.
   this.page = await this.context.newPage();
   this.loginPage = new LoginPage(this.page);
+  this.inventoryPage = new InventoryPage(this.page);
+  this.cartPage = new CartPage(this.page);
+  this.checkoutPage = new CheckoutPage(this.page);
 });
 
 After(async function (this: BddWorld, { pickle, result }) {

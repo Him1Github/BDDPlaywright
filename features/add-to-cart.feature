@@ -2,16 +2,19 @@
 Feature: Cart Actions
 
   Scenario: Add a product to cart from inventory page
-    Given I navigate to the login view
-    When I execute login with "standard_user" and "secret_sauce"
+    Given I navigate to the login page
+    When I enter valid username and password
+    And I click the login button
     And I add "Sauce Labs Backpack" to the cart
     Then I see cart badge count as "1"
+    When I open the cart
     And I see "Sauce Labs Backpack" in the cart
 
-@Regression
+  @regression
   Scenario: Do the Payment
-    Given I navigate to the login view
-    When I execute login with "standard_user" and "secret_sauce"
+    Given I navigate to the login page
+    When I enter valid username and password
+    And I click the login button
     And I add "Sauce Labs Backpack" to the cart
     Then I see cart badge count as "1"
     When I proceed to checkout

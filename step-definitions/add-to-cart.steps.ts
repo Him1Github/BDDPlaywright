@@ -1,30 +1,28 @@
+// Checkout steps stay independent of selectors and browser API details.
+import { Then, When } from '@cucumber/cucumber';
+import { BddWorld } from '../utils/world';
 
-import { createBdd } from 'playwright-bdd';
-import { expect } from '@playwright/test';
-import { test } from '../fixtures/bdd-fixtures';
-
-const { When, Then } = createBdd(test);
-
-When('I proceed to checkout', async ({ page }) => {
-  await page.locator('.shopping_cart_link').click();
-  await page.locator('#checkout').click();
+When('I proceed to checkout', async function (this: BddWorld) {
+  await this.inventoryPage.openCart();
+  await this.cartPage.proceedToCheckout();
 });
 
 When(
   'I fill in checkout information with {string} {string} {string}',
-  async ({ page }, firstName: string, lastName: string, postalCode: string) => {
-    await page.locator('#first-name').fill(firstName);
-    await page.locator('#last-name').fill(lastName);
-    await page.locator('#postal-code').fill(postalCode);
-    await page.locator('#continue').click();
-  }
+  async function (
+    this: BddWorld,
+    firstName: string,
+    lastName: string,
+    postalCode: string,
+  ) {
+    await this.checkoutPage.fillInformation(firstName, lastName, postalCode);
+  },
 );
 
-When('I finish the checkout', async ({ page }) => {
-  await page.locator('#finish').click();
+When('I finish the checkout', async function (this: BddWorld) {
+  await this.checkoutPage.finishOrder();
 });
 
-Then('I see the order confirmation page', async ({ page }) => {
-  await expect(page.locator('.complete-header'))
-    .toHaveText('Thank you for your order!');
+Then('I see the order confirmation page', async function (this: BddWorld) {
+  await this.checkoutPage.verifyOrderConfirmation();
 });
